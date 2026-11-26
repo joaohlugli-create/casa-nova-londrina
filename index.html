@@ -112,6 +112,21 @@ td.n{text-align:right}
 .applybar{position:sticky;bottom:12px;display:flex;align-items:center;gap:10px;background:var(--surface);padding:8px 0;border-top:1px solid var(--line)}
 .applybar .btn{flex:1;padding:11px 14px;font-size:15px}
 .applybar span{font-size:12.5px}
+.upd{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center}
+.upd-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.upd-info span{font-size:13px}
+#research{padding:11px 16px;font-size:15px}
+#research[disabled]{opacity:.6;cursor:progress}
+#upd-msg{grid-column:1 / -1;margin:0;font-size:14px}
+#upd-msg:empty{display:none}
+#tokbox{grid-column:1 / -1;font-size:14px}
+#tokbox summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:13px}
+.tokin{max-width:70ch}
+.tokin ol{padding-left:20px;margin:6px 0}
+.tokin code{font-family:var(--f-mono);font-size:12.5px;background:var(--surface2);padding:0 4px;border-radius:3px}
+.tokrow{display:flex;gap:8px;flex-wrap:wrap}
+.tokrow input{flex:1;min-width:0;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font:13px var(--f-mono)}
+@media(max-width:560px){.upd{grid-template-columns:minmax(0,1fr)}#research{width:100%}}
 footer{margin-top:32px;font-size:13px;color:var(--muted)}
 footer a{color:var(--accent)}
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .25s}}
@@ -127,7 +142,27 @@ footer a{color:var(--accent)}
   <button class="theme" id="theme" type="button">Tema</button>
 </header>
 
-<div class="notice"><b>Leia antes de decidir.</b> As fotos são as de capa dos anúncios, copiadas em 30/09/2026 para uso pessoal; não compartilhe este painel publicamente. Os imóveis são uma amostra de anúncios de LugarCerto, Santamérica, Imobiliária Perez, Imobiliária Inglaterra, Raul Fulgencio, MGF Imóveis e Chaves na Mão, vistos em 30/09/2026. Só os anúncios do LugarCerto têm foto por enquanto. Muitas casas da Santamérica não informam a área construída: elas entram com nota neutra de tamanho e custo, avisadas no cartão. Quando o mesmo imóvel aparece em mais de um site, ele é listado uma vez, com os outros sites indicados. Preços e disponibilidade mudam e não foram confirmados com os anunciantes. A nota de localização é uma avaliação nossa, a validar visitando o bairro. Anúncios com área ou preço duvidosos têm a nota de tamanho e de custo por m² limitada a 50. A faixa de preço (R$ 300 a 500 mil) e o financiamento (entrada de 20%, juros de 11,5% ao ano, 30 anos) são suposições para simulação, não uma proposta de banco.</div>
+<section class="upd" aria-label="Atualização dos anúncios">
+  <div class="upd-info"><b id="upd-when">Anúncios de 30/09/2026 (lista fixa)</b><span class="muted" id="upd-src"></span></div>
+  <button class="btn pri" id="research" type="button">Nova pesquisa de mercado</button>
+  <p id="upd-msg" aria-live="polite"></p>
+  <details id="tokbox"><summary>Configurar o botão neste aparelho (uma vez)</summary>
+    <div class="tokin">
+      <p>O botão pede ao GitHub para rodar a pesquisa. Para isso, este aparelho precisa de uma chave de acesso sua, criada só para este repositório:</p>
+      <ol>
+        <li>Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> (logado na sua conta).</li>
+        <li>Nome: <code>painel-casa</code>. Validade: a que preferir.</li>
+        <li>Em <b>Repository access</b>, escolha <b>Only select repositories</b> e marque <code>casa-nova-londrina</code>.</li>
+        <li>Em <b>Permissions → Repository permissions</b>, mude <b>Actions</b> para <b>Read and write</b>. Não precisa de mais nada.</li>
+        <li>Clique em <b>Generate token</b>, copie e cole aqui:</li>
+      </ol>
+      <div class="tokrow"><input type="password" id="tok" autocomplete="off" placeholder="github_pat_..." aria-label="Chave de acesso do GitHub"><button class="btn" id="toksave" type="button">Salvar</button><button class="btn" id="tokdel" type="button">Remover</button></div>
+      <p class="muted">A chave fica salva só neste navegador. Ela só consegue disparar a pesquisa deste repositório. Sem ela, o botão leva você ao GitHub para clicar em “Run workflow”.</p>
+    </div>
+  </details>
+</section>
+
+<div class="notice"><b>Leia antes de decidir.</b> Os anúncios vêm de LugarCerto, Chaves na Mão (que reúne várias imobiliárias), Imobiliária Perez e Raul Fulgencio. Eles são coletados automaticamente todo dia às 8h e sempre que você pede uma nova pesquisa. Santamérica, Imobiliária Inglaterra e Deztop (antiga MGF Imóveis) ficaram fora da coleta automática: bloqueiam acesso automatizado ou mudaram os endereços. Preços e disponibilidade mudam e não foram confirmados com os anunciantes. A nota de localização é uma avaliação nossa por bairro, a validar visitando; bairros sem nota recebem 3 e o aviso “localização estimada”. Anúncios com área ou preço duvidosos têm a nota de tamanho e de custo por m² limitada a 50. O financiamento (entrada de 20%, juros de 11,5% ao ano, 30 anos) é uma simulação, não uma proposta de banco. Fotos e textos pertencem aos anunciantes.</div>
 
 <div class="tabs" role="tablist">
   <button class="tab" role="tab" id="t-rank" aria-selected="true" data-p="rank">Ranking</button>
@@ -221,7 +256,7 @@ footer a{color:var(--accent)}
 const LC="https://www.lugarcerto.com.br/imovel/";
 const CHAVES="https://www.chavesnamao.com.br/apartamentos-a-venda/pr-londrina/3-quartos/";
 // t: ap | casa | cond ; loc: 1-5 (avaliação nossa) ; c: condomínio mensal (null = não informado; 0 = não se aplica)
-const L=[
+let L=[
 {id:"a1",t:"ap",b:"Gleba Palhano",p:605000,a:81,q:3,s:1,v:1,c:null,loc:5,u:"apartamento-3-quartos-gleba-fazenda-palhano-londrina-com-garagem-81m2-compra-e-venda-rs605000-id-352483923",n:"Região mais valorizada da cidade, perto do lago."},
 {id:"a2",t:"ap",b:"Jardim América",p:430000,a:67,q:3,s:1,v:2,c:800,loc:3,u:"apartamento-3-quartos-jardim-america-londrina-com-garagem-67m2-compra-e-venda-rs430000-id-353562270",n:"Duas vagas, mas área pequena e condomínio alto."},
 {id:"a3",t:"ap",b:"Marumbi",p:210000,a:62.8,q:3,s:1,v:0,c:null,loc:2,u:"apartamento-3-quartos-marumbi-londrina-compra-e-venda-rs210000-id-352460873",n:"Sem vaga informada."},
@@ -298,23 +333,28 @@ function chipsFor(l){
   c.push(`<span class="chip">${siteOf(l)}</span>`);
   if(l.p>S.budget)c.push(`<span class="chip bad">acima do orçamento</span>`);
   if(l.f)c.push(`<span class="chip warn">${l.f}</span>`);
+  if(l.fin)c.push(`<span class="chip good">aceita financiamento</span>`);
+  if(l.isNew)c.push(`<span class="chip good">novo</span>`);
+  if(l.stale)c.push(`<span class="chip warn">não atualizado nesta pesquisa</span>`);
+  if(l.locEst)c.push(`<span class="chip">localização estimada</span>`);
   return c.join("");
 }
 const link=l=>l.url||(l.src==="c"?CHAVES:LC+l.u);
 const siteOf=l=>l.site||(l.src==="c"?"Chaves na Mão":"LugarCerto");
 let SHOW=40;
+const imgOf=l=>PH[l.id]||l.img||"";
 function render(){
   const R=ranked();
   $("#count").textContent=`${R.length} de ${L.length} imóveis atendem aos filtros`;
   $("#podium").innerHTML=R.slice(0,3).map((r,i)=>{const w=why(r);return`<article class="pick ${i==0?"first":""}">
    <div style="display:flex;justify-content:space-between;align-items:center"><span class="rk">#${i+1} INDICADO</span><span class="score">${r.sc.toFixed(0)}/100</span></div>
-   ${PH[r.l.id]?`<img class="ph" src="${PH[r.l.id]}" alt="Foto de ${r.l.b}" loading="lazy">`:""}<h3>${r.l.b}</h3><div class="price">${brl(r.l.p)}</div><div class="chips" style="margin:0">${chipsFor(r.l)}</div>
+   ${imgOf(r.l)?`<img class="ph" src="${imgOf(r.l)}" alt="Foto de ${r.l.b}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<h3>${r.l.b}</h3><div class="price">${brl(r.l.p)}</div><div class="chips" style="margin:0">${chipsFor(r.l)}</div>
    <p class="muted" style="font-size:12.5px;margin:0">${finTxt(r.l)}</p><ul>${w.good.map(g=>`<li>${g}</li>`).join("")}${w.weak?`<li>Atenção: ${w.weak}</li>`:""}</ul></article>`}).join("")||`<div class="card muted" style="grid-column:1/-1">Nenhum imóvel atende aos filtros. Aumente o orçamento ou reduza o mínimo de quartos e vagas.</div>`;
   $("#list").innerHTML=R.slice(0,SHOW).map((r,i)=>{const l=r.l;return`<article class="row ${l.p>S.budget?"over":""}">
    <div class="pos">${i+1}</div>
-   ${PH[l.id]?`<img class="thumb" src="${PH[l.id]}" alt="Foto de ${l.b}" loading="lazy">`:`<div class="thumb" aria-hidden="true"></div>`}
+   ${imgOf(l)?`<img class="thumb" src="${imgOf(l)}" alt="Foto de ${l.b}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`:`<div class="thumb" aria-hidden="true"></div>`}
    <div style="min-width:0"><h3>${l.b} <button class="fav" data-f="${l.id}" aria-pressed="${!!S.fav[l.id]}" aria-label="Favoritar">${S.fav[l.id]?"★":"☆"}</button></h3>
-     <div class="chips">${chipsFor(l)}</div><p class="muted" style="margin:8px 0 0;font-size:13.5px">${l.n}</p><p style="margin:6px 0 0;font-size:13px">${finTxt(l)}</p>${l.also?`<p style="margin:6px 0 0;font-size:13px">Também em: ${l.also.map(x=>`<a href="${x.url}" target="_blank" rel="noopener">${x.site} (${brl(x.p)})</a>`).join(" · ")}</p>`:""}</div>
+     <div class="chips">${chipsFor(l)}</div>${l.n?`<p class="muted" style="margin:8px 0 0;font-size:13.5px">${l.n}</p>`:""}<p style="margin:6px 0 0;font-size:13px">${finTxt(l)}</p>${l.also?`<p style="margin:6px 0 0;font-size:13px">Também em: ${l.also.map(x=>`<a href="${x.url}" target="_blank" rel="noopener">${x.site} (${brl(x.p)})</a>`).join(" · ")}</p>`:""}</div>
    <div class="right"><div class="price">${brl(l.p)}</div><span class="score">${r.sc.toFixed(0)}/100</span><div class="bar"><i style="width:${r.sc}%"></i></div>
      <a class="btn pri" href="${link(l)}" target="_blank" rel="noopener">${l.src==="c"?"Ver busca":"Ver anúncio"}</a></div>
    <details><summary>Como a nota foi calculada</summary><div class="parts">${CRIT.map(c=>`<div class="part"><span>${c[1]} <b class="mono">${(r.pt[c[0]]*100).toFixed(0)}</b></span><div class="bar"><i style="width:${r.pt[c[0]]*100}%"></i></div></div>`).join("")}</div></details>
@@ -366,7 +406,7 @@ $("#reqs").addEventListener("change",e=>{const k=e.target.dataset.k;if(k){S.chk[
 
 /* mercado */
 function market(){
-  const aps=L.filter(l=>l.t==="ap").map(ppm).sort((a,b)=>a-b);const med=aps[Math.floor(aps.length/2)];
+  const aps=L.filter(l=>l.t==="ap"&&l.a).map(ppm).sort((a,b)=>a-b);const med=aps[Math.floor(aps.length/2)];
   $("#stats").innerHTML=`<div class="stat"><span class="muted">m² médio da cidade (set/2026)</span><b class="mono">R$ 5.856</b></div>
    <div class="stat"><span class="muted">Alta em 12 meses</span><b class="mono">+6,3%</b></div>
    <div class="stat"><span class="muted">Gleba Palhano, até</span><b class="mono">R$ 17 mil/m²</b></div>
@@ -385,8 +425,8 @@ function market(){
    ${real.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="var(--accent)"/>`).join("")}
    <circle cx="${last[0]}" cy="${last[1]}" r="5.5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
    <text x="${last[0]}" y="${last[1]-11}" text-anchor="end" style="fill:var(--ink)">5.856</text></svg>`;
-  const g={};L.filter(l=>l.t==="ap").forEach(l=>{const k=l.b.split(" (")[0].split(" · ")[0];(g[k]=g[k]||[]).push(ppm(l))});
-  const rows=Object.entries(g).map(([k,v])=>{v.sort((a,b)=>a-b);return[k,v[Math.floor(v.length/2)],v.length]}).sort((a,b)=>b[1]-a[1]);
+  const g={};L.filter(l=>l.t==="ap"&&l.a).forEach(l=>{const k=l.b.split(" (")[0].split(" · ")[0];(g[k]=g[k]||[]).push(ppm(l))});
+  const rows=Object.entries(g).filter(([k,v])=>v.length>=2||Object.keys(g).length<25).map(([k,v])=>{v.sort((a,b)=>a-b);return[k,v[Math.floor(v.length/2)],v.length]}).sort((a,b)=>b[1]-a[1]);
   $("#byb").innerHTML=`<table><thead><tr><th>Bairro</th><th class="n">R$/m²</th><th class="n">Anúncios</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td class="n mono">${brl(r[1])}</td><td class="n mono">${r[2]}</td></tr>`).join("")}</tbody></table>`;
 }
 
@@ -398,6 +438,75 @@ document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
 $("#theme").addEventListener("click",()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dark?"light":"dark"});
 
 build();ctrl();buildReq();market();render();
+
+/* dados atualizados + nova pesquisa */
+const REPO="joaohlugli-create/casa-nova-londrina",WF="atualizar.yml",ACTIONS="https://github.com/"+REPO+"/actions/workflows/"+WF;
+let META=null;
+const getTok=()=>{try{return localStorage.getItem("cnl-gh")||""}catch(e){return ""}};
+const msg=html=>{$("#upd-msg").innerHTML=html};
+function fmtWhen(iso){return new Date(iso).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})}
+function showMeta(){
+  if(!META){$("#upd-when").textContent="Anúncios de 30/09/2026 (lista fixa)";$("#upd-src").textContent="";return}
+  const novos=L.filter(l=>l.isNew).length;
+  $("#upd-when").textContent="Anúncios atualizados em "+fmtWhen(META.updatedAt)+" · "+L.length+" imóveis"+(novos?" · "+novos+" novos":"");
+  $("#upd-src").textContent=META.sources.map(s=>s.site+(s.ok?" ("+s.n+")":" (falhou; mantidos os anteriores)")).join(" · ");
+}
+async function loadData(){
+  try{
+    const r=await fetch("data/imoveis.json?t="+Date.now(),{cache:"no-store"});
+    if(!r.ok)throw new Error(r.status);
+    const d=await r.json();
+    if(!d.items||!d.items.length)throw new Error("vazio");
+    META=d;L=d.items;SHOW=40;showMeta();render();market();
+    return d;
+  }catch(e){showMeta();return null}
+}
+const gh=(path,opt={})=>fetch("https://api.github.com/repos/"+REPO+path,{...opt,headers:{Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",...(getTok()?{Authorization:"Bearer "+getTok()}:{}),...(opt.headers||{})}});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function research(){
+  const btn=$("#research");
+  if(!getTok()){
+    $("#tokbox").open=true;
+    msg('Para disparar a pesquisa daqui, configure a chave abaixo (uma vez). Ou <a href="'+ACTIONS+'" target="_blank" rel="noopener">abra o GitHub</a>, clique em “Run workflow” e volte em uns 5 minutos.');
+    return;
+  }
+  btn.disabled=true;const before=META?META.updatedAt:"",t0=Date.now();
+  msg("Iniciando a pesquisa…");
+  try{
+    const r=await gh("/actions/workflows/"+WF+"/dispatches",{method:"POST",body:JSON.stringify({ref:"main"})});
+    if(r.status!==204){
+      msg(r.status===401||r.status===403||r.status===404?"O GitHub recusou a chave. Confira se ela tem <b>Actions: Read and write</b> no repositório casa-nova-londrina e se não expirou.":"Não consegui iniciar a pesquisa (erro "+r.status+"). Tente de novo em instantes.");
+      btn.disabled=false;return;
+    }
+    let run=null;
+    while(Date.now()-t0<25*60000){
+      await wait(15000);
+      const rr=await gh("/actions/workflows/"+WF+"/runs?event=workflow_dispatch&per_page=1");
+      const j=rr.ok?await rr.json():null;const x=j&&j.workflow_runs&&j.workflow_runs[0];
+      if(x&&Date.parse(x.created_at)>=t0-120000)run=x;
+      const min=Math.round((Date.now()-t0)/60000);
+      if(!run){msg("Pesquisa na fila do GitHub… ("+min+" min)");continue}
+      if(run.status!=="completed"){msg("Pesquisando os sites de anúncios… ("+min+" min; costuma levar 5 a 8 minutos). Pode deixar esta página aberta.");continue}
+      if(run.conclusion!=="success"){msg('A pesquisa terminou com erro. <a href="'+run.html_url+'" target="_blank" rel="noopener">Ver detalhes no GitHub</a>.');btn.disabled=false;return}
+      for(let i=0;i<12;i++){
+        const d=await loadData();
+        if(d&&d.updatedAt!==before){
+          const novos=L.filter(l=>l.isNew).length,falhas=d.sources.filter(s=>!s.ok).map(s=>s.site);
+          msg("Pesquisa concluída: "+L.length+" imóveis"+(novos?", "+novos+" novos desde a pesquisa anterior":"")+"."+(falhas.length?" Não consegui atualizar: "+falhas.join(", ")+".":""));
+          btn.disabled=false;document.getElementById("podium").scrollIntoView({behavior:"smooth",block:"start"});return;
+        }
+        msg("Pesquisa concluída. Publicando os dados novos…");await wait(10000);
+      }
+      msg("A pesquisa terminou, mas os dados ainda não apareceram. Recarregue a página em 1 minuto.");btn.disabled=false;return;
+    }
+    msg('A pesquisa está demorando mais que o normal. <a href="'+ACTIONS+'" target="_blank" rel="noopener">Acompanhe no GitHub</a>.');
+  }catch(e){msg("Sem conexão com o GitHub. Confira a internet e tente de novo.")}
+  btn.disabled=false;
+}
+$("#research").addEventListener("click",research);
+$("#toksave").addEventListener("click",()=>{const v=$("#tok").value.trim();if(!v){msg("Cole a chave antes de salvar.");return}try{localStorage.setItem("cnl-gh",v);$("#tok").value="";$("#tokbox").open=false;msg("Chave salva neste aparelho. Agora é só clicar em “Nova pesquisa de mercado”.")}catch(e){msg("Este navegador não permitiu salvar a chave (modo anônimo?).")}});
+$("#tokdel").addEventListener("click",()=>{try{localStorage.removeItem("cnl-gh")}catch(e){}$("#tok").value="";msg("Chave removida deste aparelho.")});
+loadData();
 </script>
 
 </body></html>
